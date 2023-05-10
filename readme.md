@@ -6,6 +6,13 @@
 
 已在`cve_trends`.`twitter_trends`部署了`cve_id`和`created_at`的复合索引。
 
+### 部署
+
+```
+python3 -m pip install -r requirements.txt
+python3 blingTrendsAPIServer.py
+```
+
 ### 接口状态
 
 已完成

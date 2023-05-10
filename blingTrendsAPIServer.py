@@ -18,14 +18,14 @@ def index():
     authKeys = acquireAuthKeys()
     data = request.get_json()
     if data is None:
-        return {"err": "request data is not a json"}
+        return {"code": 406, "msg": "request data is not a json"}
     if 'cve' not in data.keys() or 'timescope_start' not in data.keys() or 'timescope_end' not in data.keys():
-        return {"err": "u need to provide cve, timescope_start, timescope_end"}
+        return {"code": 406, "msg": "u need to provide cve, timescope_start, timescope_end"}
     if 'auth' not in data.keys():
-        return {"err": "u need provide auth key"}
+        return {"code": 401, "msg": "u need provide auth key"}
     if data['auth'] not in authKeys:
-        return {"err": "wrong auth key"}
+        return {"code": 401, "msg": "wrong auth key"}
     return cve_timescope_query(data)
 
 if __name__ == "__main__":
-    app.run(host='0.0.0.0', debug=True)
+    app.run(host='0.0.0.0', debug=False)

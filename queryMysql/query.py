@@ -123,9 +123,9 @@ def cve_timescope_query(data):
     timescope_start = data['timescope_start']
     timescope_end = data['timescope_end']
     if not check_cve_id(cve_id):
-        return {"err": "cve id is not valid, u need to provide cve_id like CVE-2023-0386"}
+        return {"code": 406, "msg": "cve id is not valid, u need to provide cve_id like CVE-2023-0386"}
     if not check_timescope(timescope_start) or not check_timescope(timescope_end):
-        return {"err": "timescope is not valid, u need to provide timescope like '2019-01-01 00:00:00'"}
+        return {"code": 406, "msg": "timescope is not valid, u need to provide timescope like '2019-01-01 00:00:00'"}
     # 连接mysql查询数据
     # queryMysql返回结果如下：
     # {
@@ -161,6 +161,7 @@ def cve_timescope_query(data):
                 "date_start": timescope_start,
                 "date_end": timescope_end,
             },
+        "code": 200,
         }
 
 # 解析config.ini中关于mysql的配置

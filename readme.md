@@ -8,9 +8,10 @@
 
 ### 部署
 
+推荐dockerfile部署
+
 ```
-python3 -m pip install -r requirements.txt
-python3 blingTrendsAPIServer.py
+
 ```
 
 ### 接口状态
